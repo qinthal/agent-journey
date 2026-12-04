@@ -21,3 +21,81 @@ print()
 #Q2: MARGIN PROFIT KESELURUHAN
 margin = (total_profit * 100.00 / total_sales)
 print("Margin Profit:", round(margin, 2), '%')
+
+#Q3: Region dengan TOTAL SALES TERBESAR
+sales_per_region = store.groupby('Region')['Sales'].sum()
+region_terbesar = sales_per_region.idxmax()
+print()
+print("Region dengan Total Sales Terbesar:", region_terbesar)   
+
+#Q4: kategori dengan profit MARGIN TERENDAH (margin dari TOTAL, buka rata-rata per baris)
+total_per_kategori = store.groupby('Category')[['Sales', 'Profit']].sum()
+margin_per_kategori = (total_per_kategori['Profit'] * 100.00 / total_per_kategori['Sales']).round(2)
+kategori_terendah = margin_per_kategori.idxmin()
+print()
+print("Kategori dengan Profit Margin Terendah:", kategori_terendah, margin_per_kategori[kategori_terendah], '%') 
+
+#Q5: TIGA Sub-category dengan TOTAL PROFIT paling RENDAH
+profit_per_subcategory = store.groupby('Sub-Category')['Profit'].sum()
+subcategory_terendah = profit_per_subcategory.nsmallest(3)
+print()
+print("Tiga Sub-category dengan Total Profit Paling Rendah:")
+print(subcategory_terendah)
+
+#========
+store['Order Date'] = pd.to_datetime(store['Order Date'], format='%m/%d/%Y')
+store['Tahun'] = store['Order Date'].dt.year
+store['Bulan'] = store['Order Date'].dt.month
+
+store['Ship Date'] = pd.to_datetime(store['Ship Date'], format='%m/%d/%Y')
+
+#Q6: TOTAL SALES per TAHUN, TAHUN dengan SALES TERBESAR
+sales_per_tahun = store.groupby('Tahun')['Sales'].sum()
+tahun_terbesar = sales_per_tahun.idxmax()  
+print()
+print("Total Sales per Tahun:")
+print(sales_per_tahun)
+print()
+print("Tahun dengan Total Sales Terbesar:", tahun_terbesar, sales_per_tahun[tahun_terbesar]) 
+
+#Q7: BULAN dengan TOTAL SALES TERBESAR di TAHUN TERAKHIR data
+tahun_terakhir = store['Tahun'].max()
+sales_per_bulan = store[store['Tahun'] == tahun_terakhir].groupby('Bulan')['Sales'].sum()
+bulan_terbesar = sales_per_bulan.idxmax()
+print()
+print("Bulan dengan Total Sales Terbesar di Tahun Terakhir (", tahun_terakhir, "):", "bulan ke =", bulan_terbesar,",", "sebesar =", sales_per_bulan[bulan_terbesar])
+
+#Q8: jumlah order unik(bukan jumlah baris)
+jumlah_order_unik = store['Order ID'].nunique()
+print()
+print("Jumlah Order Unik:", jumlah_order_unik)  
+
+#Q9: AOV (total sales / jumlah order unik)
+total_sales = store['Sales'].sum()
+jumlah_order_unik = store['Order ID'].nunique()
+aov = total_sales / jumlah_order_unik
+print()
+print("AOV (Average Order Value):", round(aov, 2))
+
+#Q10: RATA-RATA, Ship Date − Order Date, HARI, PER Ship Mode
+store['Lama_Pengiriman'] = (store['Ship Date'] - store['Order Date']).dt.days
+rata_lama_pengiriman_per_mode = store.groupby('Ship Mode')['Lama_Pengiriman'].mean()
+print()
+print("Rata-rata Lama Pengiriman per Ship Mode:")
+print(rata_lama_pengiriman_per_mode.round(2))
+
+#Q11: Customer dengan TOTAL SALES TERBESAR (nama dan nilainya; kelompokkan berdasarkan Customer ID)
+sales_per_customer = store.groupby('Customer ID')['Sales'].sum()
+customer_terbesar = sales_per_customer.idxmax()
+nama_customer_terbesar = store[store['Customer ID'] == customer_terbesar]['Customer Name'].iloc[0]
+print()
+print("Customer dengan Total Sales Terbesar:", customer_terbesar, nama_customer_terbesar, sales_per_customer[customer_terbesar])
+
+#Q12: rata-rata profit PER BARIS untuk diskon >20%, dibanding tanpa diskon
+diskon_20 = store[store['Discount'] > 0.20]
+rata_profit_diskon_20 = diskon_20['Profit'].mean()
+tanpa_diskon = store[store['Discount'] == 0]
+rata_profit_tanpa_diskon = tanpa_diskon['Profit'].mean()
+print()
+print("Rata-rata Profit per Baris untuk Diskon > 20%:", round(rata_profit_diskon_20, 2))
+print("Rata-rata Profit per Baris tanpa Diskon:", round(rata_profit_tanpa_diskon, 2))
