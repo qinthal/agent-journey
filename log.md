@@ -54,3 +54,14 @@
 - Skor eval terbaru: belum ada (eval mulai Minggu 13)
 - Ide bisnis minggu ini: –
 - Target minggu depan: pandas 12/12 + panggilan API pertama (kredit $5, auto-reload OFF)
+
+## Minggu 8 (30 Nov – 6 Des 2026)
+- Jam terpakai (level 17): 10,1 jam (Sen 0 cuti · Sel 1,5 · Rab 2,4 · Kam 2 · Jum 2 · Sab 2,2)
+- Tugas inti selesai (x/5): 4/5. Inti 5: pandas selesai; panggilan API menunggu kartu debit Visa/Mastercard (kode halo_api.py siap, error 400 saldo = key terbaca)
+- Cuti dipakai minggu ini / tabungan cuti: 1 (Sen 30 Nov) / 2
+- Level minggu depan: 15 (10,1 jam < 13)
+- Yang dipelajari: groupby + sort_values untuk total per kelompok; tanggal teks harus diubah ke datetime dulu (format dicocokkan ke data) baru .dt bisa dipakai; concat menumpuk baris, merge mencocokkan lewat kolom, join lewat index; rata-rata per order = sum ÷ nunique, bukan .mean() per baris; kelompokkan per ID, bukan per nama, karena nama bisa kembar. Kunci Jawaban pandas 12/12.
+- Yang bikin stuck (dan bagaimana keluar): ValueError format tanggal → baca contoh data, format jadi %Y-%m-%d; set_index dipakai untuk "index name" → rename_axis; Q11–Q12 komentar soal tidak disalin sampai habis → Q11 dua kali revisi, Q12 awalnya tanpa kelompok Discount = 0 (solusi: salin soal sampai habis + KATA KUNCI huruf besar); kartu debit cuma GPN → kode API disiapkan dulu, beli kredit setelah kartu Visa jadi.
+- Skor eval terbaru (kalau ada): — (eval mulai Minggu 13). Kunci Jawaban pandas 12/12 (syarat pandas Checkpoint 2 terpenuhi)
+- Ide bisnis minggu ini: —
+- Target minggu depan: dict bersarang + JSON, try/except, fungsi sebagai nilai, decorator/async, kursus Tool use → tool_pertama.py; beli kredit $5 + jalankan halo_api.py setelah kartu aktif (Rab 9 Des, paling lambat Jum 11 Des)
