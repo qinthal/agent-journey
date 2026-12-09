@@ -17,6 +17,7 @@ response = client.messages.create(
     ]
 )
 
-print(response[0].text)
+print(response.content[0].text)
 print("Token input :", response.usage.input_tokens)
 print("Token output:", response.usage.output_tokens)
+print("Stop reason:", response.stop_reason)
