@@ -65,3 +65,16 @@
 - Skor eval terbaru (kalau ada): — (eval mulai Minggu 13). Kunci Jawaban pandas 12/12 (syarat pandas Checkpoint 2 terpenuhi)
 - Ide bisnis minggu ini: —
 - Target minggu depan: dict bersarang + JSON, try/except, fungsi sebagai nilai, decorator/async, kursus Tool use → tool_pertama.py; beli kredit $5 + jalankan halo_api.py setelah kartu aktif (Rab 9 Des, paling lambat Jum 11 Des)
+
+## Minggu 9 (7–13 Des 2026)
+- Jam terpakai (Level 15): Sen 2 · Sel 2 · Rab 2,2 · Kam 2 · Jum 1,8 · Sab 3 (perkiraan) = 13,0 jam
+- Tugas inti selesai (x/5): 5/5
+  Catatan: sisa Minggu 8 (panggilan API pertama, halo_api.py) selesai Rab 9 Des;
+  bukan tugas inti tambahan Minggu 9.
+- Cuti dipakai / tabungan cuti: 0 dipakai / tabungan 2 (jatah minggu ini tidak terpakai, hangus karena tabungan sudah maksimal)
+- Level minggu depan: 15 (baru 5/5 pertama di Level 15)
+- Yang dipelajari: dict bersarang + JSON; try/except dan raise; fungsi sebagai nilai (tool registry); decorator + async (level baca); API pertama (halo_api.py, usage, stop_reason); alur tool use + tool_result; tool_pertama.py (calculator, dua panggilan API)
+- Yang bikin stuck (dan bagaimana keluar): "jelaskan balik" sering baru dikirim setelah ditagih; dict diindeks dengan 3 kunci sekaligus (KeyError) → ambil satu per satu
+- Skor eval terbaru: belum ada (Eval v0 mulai Minggu 10; pandas 12/12 sejak 5 Des)
+- Ide bisnis minggu ini: —
+- Target minggu depan: agent_v0.py (loop tulis tangan, run_sql read-only) + Eval v0 12 pertanyaan; Checkpoint 2 Sab 19 Des
