@@ -1,5 +1,3 @@
-#ada BERAPA jenis SHIP MODE yang BERBEDA dan APA SAJA?
-
 import os
 import json
 import sqlite3
@@ -18,23 +16,24 @@ DB = "data/superstore.db"
 def run_sql(query):
     if not query.strip().upper().startswith("SELECT"):
         return "Ditolak: hanya query SELECT yang boleh."
+    conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
+    cur = conn.cursor()
 
     try:
-        conn = sqlite3.connect(f"file:{DB}?mode=ro", uri=True)
-        cursor = conn.cursor()
-        cursor.execute(query)
-        kolom = [d[0] for d in cursor.description]
-        hasil = cursor.fetchall()
-        conn.close()
+        cur.execute(query)
+        kolom = [d[0] for d in cur.description]
+        hasil = cur.fetchmany(100)
         return json.dumps({"kolom": kolom, "baris": hasil})
     except sqlite3.Error as e:
         return f"Error SQL: {e}"
+    finally:
+        conn.close()
 
 tool_sql = {
     "name": "run_sql",
     "description": (
         "Menjalankan satu query SQL SELECT (SQLite) pada database superstore "
-        "dan mengembalikan nama kolom serta baris hasilnya. hanya SELECT. "
+        "dan mengembalikan nama kolom serta baris hasilnya. Hanya SELECT. "
         "Kolom yang namanya mengandung spasi atau '-' wajib ditulis dengan kutip ganda."
     ),
     "input_schema": {
@@ -72,54 +71,68 @@ tabel: superstore (
 	"Product Name"	TEXT,
 	"Sales"	REAL,
 	"Quantity"	INTEGER,
-	"Discount"	REAL    (discount berupa desimal, desimal 0 sampai 0.8, bukan persen),
+	"Discount"	REAL    (discount berupa desimal 0 sampai 0.8, bukan persen),
 	"Profit"	REAL,
 	"tahun"	INTEGER (kolom berisi tahun dari "Order Date")
 )
 kolom yang mengandung spasi atau "-" wajib ditulis dengan kutip ganda.
-Jangan menebak angka; selalu ambil dari hasil query."""
+Jangan menebak angka; selalu ambil dari hasil query.
+Hasil query dibatasi 100 baris, jadi gunakan agregat (COUNT, SUM, GROUP BY) untuk menghitungnya."""
 
-pertanyaan = "Ada berapa jenis Ship Mode yang berbeda, dan apa saja?"
-messages = [{"role": "user", "content": pertanyaan}]
+# LOOP: WHILE stop_reason == "tool_use"
+# BATAS 10 LANGKAH, kalau habis CETAK pesan
+# AMBIL SEMUA blok tool_use pakai FOR + IF (bukan content[-1])
+# CETAK SQL tiap langkah
+# ERROR SQL dikirim balik sebagai tool_result, BUKAN crash
 
-response = client.messages.create(
-    model=MODEL,
-    max_tokens=500,
-    system=SKEMA,
-    tools=[tool_sql],
-    messages=messages
-)
-print("stop_reason 1:", response.stop_reason)
+MAKS_LANGKAH = 10
 
-blok_tool = None
-for blok in response.content:
-    if blok.type == "tool_use":
-        blok_tool = blok
-
-if blok_tool is None:
-    print("Claude tidak memanggil tool:", response.content[0].text)
-else:
-    query = blok_tool.input["query"]
-    print("SQL dari Claude:", query)
-    hasil = run_sql(query)
-    print("Hasil:", hasil)
-
-    messages.append({"role": "assistant", "content": response.content})
-    messages.append({
-        "role": "user",
-        "content": [{
-            "type": "tool_result",
-            "tool_use_id": blok_tool.id,
-            "content": hasil,
-        }]
-    })
-
-    response2 = client.messages.create(
+def tanya_agent(pertanyaan):
+    messages = [{"role": "user", "content": pertanyaan}]
+    langkah = 0
+    response = client.messages.create(
         model=MODEL,
-        max_tokens=500,
+        max_tokens=1024,
         system=SKEMA,
         tools=[tool_sql],
-        messages=messages,
+        messages=messages
     )
-    print("stop_reason 2:", response2.stop_reason)
-    print("Hasil akhir:", response2.content[0].text)
+
+    while response.stop_reason == "tool_use":
+        langkah += 1
+        if langkah > MAKS_LANGKAH:
+            return "batas 10 langkah sudah tercapai."
+        messages.append({"role": "assistant", "content": response.content})
+        hasil_semua = []
+        for blok in response.content:
+            if blok.type == "tool_use":
+                print(f"[langkah {langkah}] {blok.name} {blok.input}")
+                hasil = run_sql(blok.input["query"])
+                hasil_semua.append({
+                    "type": "tool_result",
+                    "tool_use_id": blok.id,
+                    "content": hasil
+                })
+        messages.append({"role": "user", "content": hasil_semua})
+        response = client.messages.create(
+            model=MODEL,
+            max_tokens=1024,
+            system=SKEMA,
+            tools=[tool_sql],
+            messages=messages
+        )
+    for blok in response.content:
+        if blok.type == "text":
+            return blok.text
+    return "Tidak ada jawaban teks"
+
+#Q-A · 1 query (pemanasan)
+print(tanya_agent("""Berapa jumlah baris yang Ship Mode-nya "Same Day"?"""))
+print()
+
+#Q-B · kemungkinan butuh 2 query (menguji loop)
+print(tanya_agent("Sub-Category apa yang total Quantity-nya paling besar? Dari Sub-Category itu, berapa baris yang Profit-nya negatif?"))
+print()
+
+#Q-C · kolom yang tidak ada (menguji pemulihan)
+print(tanya_agent("""Berapa total "Shipping Cost" untuk Region West?"""))
