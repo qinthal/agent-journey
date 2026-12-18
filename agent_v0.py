@@ -126,13 +126,13 @@ def tanya_agent(pertanyaan):
             return blok.text
     return "Tidak ada jawaban teks"
 
-#Q-A · 1 query (pemanasan)
+#Q-A: berapa JUMLAH BARIS yang SHIP MODE nya "SAME DAY"
 print(tanya_agent("""Berapa jumlah baris yang Ship Mode-nya "Same Day"?"""))
 print()
 
-#Q-B · kemungkinan butuh 2 query (menguji loop)
+#Q-B: Sub category yang TOTAL Quantity PALING BESAR? dan dari sub category tersebut berapa baris yang PROFIT nya NEGATIF
 print(tanya_agent("Sub-Category apa yang total Quantity-nya paling besar? Dari Sub-Category itu, berapa baris yang Profit-nya negatif?"))
 print()
 
-#Q-C · kolom yang tidak ada (menguji pemulihan)
+#Q-C: TOTAL "Shipping Cost" untuk region WEST
 print(tanya_agent("""Berapa total "Shipping Cost" untuk Region West?"""))
