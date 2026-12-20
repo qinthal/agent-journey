@@ -6,9 +6,10 @@
 - Biaya (Console, UTC, telat update):
   - Sebelum eval (18 Des 17:01 WIB): in 30.332 · out 3.143 token · $0.05
   - Setelah Q1–Q4: in 39.125 · out 3.995 token · $0.06
-  - Setelah Q5–Q12: in ___ · out ___ token · $___
-  - Total Eval v0 (akhir − awal): ___ token · $___
-  *Usage setelah Q5–Q12: belum dicek (dashboard telat update). Dicek Rabu 23 Des.
+  - Setelah Q5–Q12 (update 20 Des 14.59 UTC): in 66.955 · out 7.017 token · $0,10
+  - Selisih Q5–Q12 (setelah − sebelum Q5): in 27.830 · out 3.022 token · ±$0,04 (dibulatkan dashboard; termasuk 1 run ulang Q1–Q4 yang tidak sengaja)
+  - Total Eval v0: tidak bisa dipisahkan persis. Q1–Q4 bercampur dengan tes Inti 4 di batang 18 Des, jadi perkiraan kasarnya ±$0,06–0,07 untuk 12 pertanyaan + 1 run ulang.
+  - Sisa kredit: ±$4,90 dari $5.
 
 *Catatan Lampiran B: Tahun dihitung dari Order Date. Discount di data berupa desimal (0,2 = 20%).*
 Benar = nama sama persis dan angka cocok dengan Kunci Jawaban sampai 2 desimal (persen juga 2 desimal). Label atau format yang salah dicatat sebagai temuan, tapi tidak menggugurkan. Angka dibandingkan setelah dibulatkan ke 2 desimal.
