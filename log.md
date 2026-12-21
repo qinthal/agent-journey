@@ -78,3 +78,14 @@
 - Skor eval terbaru: belum ada (Eval v0 mulai Minggu 10; pandas 12/12 sejak 5 Des)
 - Ide bisnis minggu ini: —
 - Target minggu depan: agent_v0.py (loop tulis tangan, run_sql read-only) + Eval v0 12 pertanyaan; Checkpoint 2 Sab 19 Des
+
+## Minggu 10 (14–20 Des 2026)
+- Jam terpakai (level 15): 13,5 jam (Sen 2,5 · Sel 2,5 · Rab 3 · Kam 1 · Jum 4,5 · Sab 0). Sesi Sabtu dikerjakan Jumat malam karena Sabtu untuk IM, jadi masuk ke angka Jumat.
+- Tugas inti selesai (x/5): 5/5
+- Cuti dipakai minggu ini / tabungan cuti: 0 / 2 (jatah minggu ini hangus, tabungan sudah maksimal)
+- Level minggu depan: Minggu 11 tetap Level 15. Dua minggu berturut-turut 5/5 di Level 15 → layak Level 17, dipastikan Sab 26 Des.
+- Yang dipelajari: loop agent pakai while + batas 10 langkah, ambil semua blok tool_use pakai for + if; sqlite3 dari Python (execute, fetchmany, cursor.description); read-only dua lapis (mode=ro + cek SELECT) karena query-nya ditulis Claude, bukan aku; skema tabel ditulis di system prompt karena Claude tidak bisa menebak nama kolom; error SQL dikirim balik sebagai tool_result supaya agent bisa memperbaiki sendiri.
+- Yang bikin stuck (dan bagaimana keluar): latihan_loop.py baru jalan setelah 3 perbaikan dari review. Q-C: query PRAGMA ditolak cek SELECT, dan agent pulih sendiri dengan query lain. Q2 eval salah karena pembagian dihitung di teks lalu dipotong; Q12 benar tapi juga dibulatkan di teks (untung-untungan). Pelajaran: angka harus dihitung dan dibulatkan di SQL.
+- Skor eval terbaru (kalau ada): Eval v0 11/12 (Q2 salah: dihitung di teks, memotong). Checkpoint 2 LULUS 18 Des. Biaya ±$0,06–0,07, sisa kredit ±$4,90. Eval dijalankan dengan 5574f2d + baris pemanggil; pemanggil di-commit 21 Des (d2327de) dan sekarang dikomentari semua.
+- Ide bisnis minggu ini: di Superstore, transaksi dengan diskon >20% rata-rata rugi per baris, sementara tanpa diskon rata-rata untung. Untuk usaha sendiri nanti: hitung margin dulu sebelum kasih diskon besar.
+- Target minggu depan: Khan Academy statistik (deskriptif sampai korelasi) + Kaggle Data Visualization + 3 grafik Superstore. Rapikan file latihan ke folder latihan/ + .gitignore (±10 menit). Sab 26 Des: bahas track pasar + susun rencana Minggu 12–13.
