@@ -126,13 +126,64 @@ def tanya_agent(pertanyaan):
             return blok.text
     return "Tidak ada jawaban teks"
 
+# ===== Pemanggil Eval v0 (dijalankan 18-19 Des 2026) =====
+# Semua dikomentari supaya file ini tidak memanggil API tanpa sengaja.
+
 #Q-A: berapa JUMLAH BARIS yang SHIP MODE nya "SAME DAY"
-print(tanya_agent("""Berapa jumlah baris yang Ship Mode-nya "Same Day"?"""))
-print()
+#print(tanya_agent("""Berapa jumlah baris yang Ship Mode-nya "Same Day"?"""))
+#print()
 
 #Q-B: Sub category yang TOTAL Quantity PALING BESAR? dan dari sub category tersebut berapa baris yang PROFIT nya NEGATIF
-print(tanya_agent("Sub-Category apa yang total Quantity-nya paling besar? Dari Sub-Category itu, berapa baris yang Profit-nya negatif?"))
-print()
+#print(tanya_agent("Sub-Category apa yang total Quantity-nya paling besar? Dari Sub-Category itu, berapa baris yang Profit-nya negatif?"))
+#print()
 
 #Q-C: TOTAL "Shipping Cost" untuk region WEST
-print(tanya_agent("""Berapa total "Shipping Cost" untuk Region West?"""))
+#print(tanya_agent("""Berapa total "Shipping Cost" untuk Region West?"""))
+
+#Q1: TOTAL SALES dan TOTAL PROFIT dari SELURUH data
+#print(tanya_agent("Total Sales dan total Profit seluruh data."))
+#print()
+
+#Q2: Profit margin keseluruhan = TOTAL PROFIT : TOTAL SALES (dalam %)
+#print(tanya_agent("Profit margin keseluruhan = total Profit ÷ total Sales (dalam %)."))
+#print()
+
+#Q3: REGION dengan TOTAL SALES TERTINGGI
+#print(tanya_agent("Region dengan total Sales tertinggi."))
+#print()
+
+#Q4: Category dengan profit MARGIN TERENDAH (margin dari TOTAL dan bukan RATA-RATA margin per baris) 
+#print(tanya_agent("Category dengan profit margin terendah (margin dari total, bukan rata-rata margin per baris)."))
+#print()
+
+#Q5: TIGA sub-category dengan TOTAL profit PALING RENDAH
+#print(tanya_agent("Tiga Sub-Category dengan total Profit paling rendah."))
+#print()
+
+#Q6: TOTAL sales PER TAHUN, dan tahun mana yang TERTINGGI
+#print(tanya_agent("Total Sales per tahun, dan tahun mana yang tertinggi."))
+#print()
+
+#Q7: BULAN dengan TOTAL sales TERTINGGI di TAHUN TERAKHIR DATA
+#print(tanya_agent("Bulan dengan total Sales tertinggi di tahun terakhir data."))
+#print()
+
+#Q8: JUMLAH order unik, BUKAN JUMLAH BARIS (order id)
+#print(tanya_agent("Jumlah order unik (Order ID unik, bukan jumlah baris)."))
+#print()
+
+#Q9: AOV: TOTAL sales : JUMLAH order unik
+#print(tanya_agent("AOV = total Sales ÷ jumlah order unik."))
+#print()
+
+#Q10: RATA-RATA lama pengiriman (ship date - order date) PER ship mode
+#print(tanya_agent("Rata-rata lama pengiriman (Ship Date − Order Date, dalam hari) per Ship Mode."))
+#print()
+
+#Q11: Customer dengan TOTAL sales TERTINGGI (nama dan nilainya; kelompokkan berdasarkan customer id)
+#print(tanya_agent("Customer dengan total Sales tertinggi (nama dan nilainya; kelompokkan berdasarkan Customer ID)."))
+#print()
+
+#Q12: RATA-RATA profit PER BARIS untuk transaksi dengan DISCOUNT > 20%, dibanding dengan DISCOUNT = 0
+#print(tanya_agent("Rata-rata Profit per baris untuk transaksi dengan Discount > 20%, dibanding transaksi tanpa diskon (Discount = 0)."))
+#print()
