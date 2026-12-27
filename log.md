@@ -89,3 +89,14 @@
 - Skor eval terbaru (kalau ada): Eval v0 11/12 (Q2 salah: dihitung di teks, memotong). Checkpoint 2 LULUS 18 Des. Biaya ±$0,06–0,07, sisa kredit ±$4,90. Eval dijalankan dengan 5574f2d + baris pemanggil; pemanggil di-commit 21 Des (d2327de) dan sekarang dikomentari semua.
 - Ide bisnis minggu ini: di Superstore, transaksi dengan diskon >20% rata-rata rugi per baris, sementara tanpa diskon rata-rata untung. Untuk usaha sendiri nanti: hitung margin dulu sebelum kasih diskon besar.
 - Target minggu depan: Khan Academy statistik (deskriptif sampai korelasi) + Kaggle Data Visualization + 3 grafik Superstore. Rapikan file latihan ke folder latihan/ + .gitignore (±10 menit). Sab 26 Des: bahas track pasar + susun rencana Minggu 12–13.
+
+## Minggu 11 (21–27 Des 2026)
+- Jam terpakai (level 15): 7,2
+- Tugas inti selesai (x/5): 2/5 (penutup Minggu 10, statistik). Belum: Kaggle Data Viz, 3 grafik Superstore, track pasar
+- Cuti dipakai minggu ini / tabungan cuti: 0 / 2 (dibekukan)
+- Level minggu depan: 15
+- Yang dipelajari: mean vs median (mean ketarik nilai ekstrem), STD vs IQR, notasi sigma, N vs N-1, korelasi r, korelasi bukan berarti sebab-akibat
+- Yang bikin stuck (dan bagaimana keluar): (1) alasan korelasi vs sebab-akibat belum lengkap: r lemah tidak otomatis berarti tidak ada sebab-akibat, dan faktor ketiga harus memengaruhi dua-duanya; beres setelah review. (2) Sel-Kam 0 jam roadmap; sisa materi masuk Minggu 12
+- Skor eval terbaru (kalau ada): Eval v0 11/12 (18 Des)
+- Ide bisnis minggu ini: [ISI]
+- Target minggu depan: Kaggle Data Viz, 3 grafik Superstore, kunci Q13-Q20 + questions.csv, putuskan track pasar
