@@ -99,3 +99,44 @@ rata_profit_tanpa_diskon = tanpa_diskon['Profit'].mean()
 print()
 print("Rata-rata Profit per Baris untuk Diskon > 20%:", round(rata_profit_diskon_20, 2))
 print("Rata-rata Profit per Baris tanpa Diskon:", round(rata_profit_tanpa_diskon, 2))
+
+#Q13: KOEFISIEN KORELASI Discount VS Profit (PER BARIS).
+korelasi_discount_profit = store["Discount"].corr(store["Profit"])
+print()
+print("Korelasi Discount vs Profit:", round(korelasi_discount_profit, 4))
+
+#Q14: PERSENTASE baris dengan Profit NEGATIF
+jumlah_baris = len(store["Profit"])
+negatif = store[store["Profit"] < 0]
+baris_negatif = len(negatif)
+presentase_profit_negatif = baris_negatif / jumlah_baris * 100
+print()
+print("Persentase baris dengan profit negatif:", round(presentase_profit_negatif, 2), "%")
+
+#Q15: State dengan TOTAL Profit TERENDAH.
+total_profit_state = store.groupby("State")["Profit"].sum()
+nama_profit_terendah = total_profit_state.idxmin()
+nilai_profit_terendah = total_profit_state.min()
+print()
+print("State terendah:", nama_profit_terendah, round(nilai_profit_terendah, 2))
+
+#Q16: JUMLAH pelanggan UNIK (Customer ID unik).
+jumlah_pelanggan_unik = store["Customer ID"].nunique()
+print()
+print("Jumlah pelanggan unik:", jumlah_pelanggan_unik)
+
+#Q17: RATA-RATA JUMLAH order PER pelanggan (order unik ÷ pelanggan unik).
+avg_jumlah_order = jumlah_order_unik / jumlah_pelanggan_unik
+print()
+print("rata-rata jumlah order per pelanggan:", round(avg_jumlah_order, 2))
+
+#Q18: kota dengan JUMLAH order unik TERBANYAK.
+order_kota = store.groupby("City")["Order ID"].nunique()
+nama_kota_terbanyak = order_kota.idxmax()
+nilai_kota_terbanyak = order_kota.max()
+print()
+print("Kota dengan jumlah order unik terbanyak:", nama_kota_terbanyak, nilai_kota_terbanyak)
+
+#Q19: TOTAL BIAYA IKLAN TAHUN TERAKHIR → tidak ada kolomnya di data
+
+#Q20: JUMLAH PENGUNJUNG WEBSITE BULAN LALU → tidak ada kolomnya di data
