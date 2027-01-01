@@ -126,6 +126,9 @@ def tanya_agent(pertanyaan):
             return blok.text
     return "Tidak ada jawaban teks"
 
+if __name__ == "__main__":
+    print(tanya_agent("Jumlah order unik (Order ID unik, bukan jumlah baris)."))
+
 # ===== Pemanggil Eval v0 (dijalankan 18-19 Des 2026) =====
 # Semua dikomentari supaya file ini tidak memanggil API tanpa sengaja.
 
